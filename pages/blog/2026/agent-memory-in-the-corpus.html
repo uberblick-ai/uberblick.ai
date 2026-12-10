@@ -29,7 +29,7 @@
   <section class="q" id="trial"><h2>The trial</h2>
   <p>We tried it on Uberblick's own repository first, with three changes:</p>
   <ul>
-    <li><strong>Local memory off.</strong> We turned off Claude Code's automatic memory in the repository's settings. That also removes its prompts to save notes, so we had to supply our own. Codex's follows in a change still in review (<a href="https://github.com/uberblick-ai/uberblick-2/pull/2730">#2730</a>).</li>
+    <li><strong>Local memory off.</strong> We turned off Claude Code's automatic memory in the repository's settings. That also removes its prompts to save notes, so we had to supply our own. Codex's followed in a later change (<a href="https://github.com/uberblick-ai/uberblick-2/pull/2730">#2730</a>).</li>
     <li><strong>One page per memory.</strong> Each memory was a page tagged <code>agent-memory</code>, with a title that names the fact and a one-line description. The descriptions are the index: an agent opens only what bears on its task.</li>
     <li><strong>One rule in <code>AGENTS.md</code>.</strong> Read the memories before you start. Save one when a fact cost time to find and another run will need it. Rules still go into instructions, product intent onto its page, follow-ups into issues, and nothing secret goes anywhere.</li>
   </ul>
@@ -47,7 +47,7 @@
 
   <section class="q" id="retro"><h2>A memory is a stopgap</h2>
   <p>Our roles post a retrospective, a short note on GitHub, when a run loses real time and can name the fix. The retrospective tells a maintainer what to change; a memory tells the next agent how to get by until then. Once the gap is fixed, or becomes an instruction or an issue, the memory is archived. A plain fact, like where a test command lives, can stay while it's true. A rule never belongs in memory.</p>
-  <p>So we've proposed that a memory working around a gap also names it in the run's retrospective, and is archived when the gap closes (<a href="https://github.com/uberblick-ai/uberblick-2/pull/2730">#2730</a>). Until that lands, we post those retrospectives ourselves.</p>
+  <p>So now a run that saves a memory working around a gap also names the gap in its retrospective, and the memory is archived when the gap closes (<a href="https://github.com/uberblick-ai/uberblick-2/pull/2730">#2730</a>).</p>
   </section>
 
   <section class="q" id="risk"><h2>A shared memory can be wrong everywhere</h2>
@@ -58,7 +58,7 @@
   <section class="q" id="open"><h2>What we're still working out</h2>
   <ul>
     <li><strong>Machines differ.</strong> A workaround found on a Mac may be wrong on the Linux server, so a memory's description opens with when it holds: runtime, headless or interactive, and operating system where it matters. That's scope, which any machine can check. A local path or a hostname exists on one machine only and stays out. Prose can't be filtered on, though, so we want that scope to become fields (<a href="https://github.com/uberblick-ai/uberblick-2/issues/2748">#2748</a>).</li>
-    <li><strong>Saving is the weak spot.</strong> In a test, Codex read the memory index unprompted, then spent several searches finding the right test command and saved nothing. So we've proposed that every handoff, the note a run leaves for the next role, names the memories it saved, or none.</li>
+    <li><strong>Saving is the weak spot.</strong> In a test, Codex read the memory index unprompted, then spent several searches finding the right test command and saved nothing. So now every handoff, the note a run leaves for the next role, names the memories it saved, or none.</li>
     <li><strong>Reading first is still a request.</strong> Claude Code puts its own memory index into every session automatically. A memory in Uberblick reaches an agent only if the agent asks. We don't know how often runs skip it: the read is answered by the machine's local copy of the workspace, so the hub never sees it, and we've decided not to count it from run transcripts for now. Instead, the starter instructions ub-agents writes for a new project will tell every role to read memories first (<a href="https://github.com/uberblick-ai/ub-agents/issues/953">ub-agents #953</a>). If runs still skip it, a session-start hook can make the read automatic for Claude Code, though not for Codex.</li>
   </ul>
   </section>
