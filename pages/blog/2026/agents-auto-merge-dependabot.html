@@ -41,6 +41,7 @@ agents:
     # Dependabot labels its PRs `dependencies`, which sends them straight here.
     trigger: [ready-to-merge, dependencies]</pre></section>
   <p>Trust here is narrow. The body of a Dependabot pull request pastes the release notes of the package, and anyone who publishes a package writes those. An agent that reads them can be steered by them. So the body never reaches an agent. The title and the diff are the whole stated intent: these packages move to these versions, and nothing else changes.</p>
+  <p>That protection needs <a href="https://agents.uberblick.ai/docs/configuration/approvals.html">approvals</a>, which are on by default only in public repositories. In a private one, <code>trusted-pr-authors</code> has no effect and the release notes do reach the agents. There, turn approvals on, or write into your rules that agents ignore the body of a Dependabot pull request.</p>
   <p>Our <a href="https://github.com/uberblick-ai/uberblick-2/blob/main/.github/dependabot.yml"><code>dependabot.yml</code></a> groups the updates, one pull request for all security fixes and one weekly for minor and patch versions. Version updates wait seven days after a release, so a compromised publish has time to be caught. Security updates never wait.</p>
   </section>
 
